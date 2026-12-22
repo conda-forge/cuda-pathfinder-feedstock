@@ -1,6 +1,6 @@
 context:
   name: cuda-pathfinder
-  version: "1.10.1"
+  version: "1.10.2"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://github.com/NVIDIA/cuda-python/releases/download/${{ name }}-v${{ version }}/cuda-python-${{ name }}-v${{ version }}.tar.gz
-  sha256: 36f889fdb6ebfa673446145e7cac9960a8ac917f3f9acc8bb33d5c17d1053aa7
+  sha256: b93f40988c9f42924b7b676926475be0f557f6b1ffe9f7ce9b1c4e0194ec9b78
 
 build:
   noarch: python
@@ -35,7 +35,9 @@ tests:
       imports:
         - cuda.pathfinder
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   homepage: https://nvidia.github.io/cuda-python/cuda-pathfinder/latest/
